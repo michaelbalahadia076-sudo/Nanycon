@@ -1,0 +1,21 @@
+PROGRAM-ID. ISO8601-CLOCK.
+
+DATA DIVISION.
+WORKING-STORAGE SECTION.
+
+01  WS-ISO-TIMESTAMP   PIC X(19) VALUE SPACES.
+01  WS-DATE-TIME       PIC 9(4) VALUE 0.
+01  WS-SECONDS         PIC 9(6) VALUE 0.
+
+PROCEDURE DIVISION.
+    MAIN-PROCEDURE.
+        MOVE FUNCTION FORMATTED-DATETIME(
+                "YYYY-MM-DDThh:mm:ss.sss",
+                WS-DATE-TIME,
+                WS-SECONDS,
+                0
+              )
+              TO WS-ISO-TIMESTAMP.
+
+        DISPLAY "ISO-8601 Timestamp: " WS-ISO-TIMESTAMP.
+        STOP RUN.
