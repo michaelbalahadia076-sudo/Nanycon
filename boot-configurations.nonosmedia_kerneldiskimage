@@ -1,0 +1,11 @@
+$ÿÄSPECIALDISKIMAGE NOT PEÅ ?               ver: 1, checksum: 1111-111
+ramdisk.kmod {
+//Makes a kind of VHD that is a RAM drive.
+system("git clone https://github.com/mrbindraw/qt-imdisk.git")
+using RamDisk;
+RamDrive.Mount(512, RAMVHD.FAT32, "Z", "RamDisk");
+}
+kernel_transfer.bat {
+copy /b /s /q Nanycon-main.zip RAMVHD.FAT32
+REM Could run oscdimging the kernel and OS to a ISO.
+}
