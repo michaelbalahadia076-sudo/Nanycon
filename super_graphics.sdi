@@ -1,0 +1,10 @@
+$ÿÄSPECIALROMIMAGE NOT PEÅ ?               ver: 1, checksum: 1111-111
+super_graphics.cob { 
+INCLUDE "pluto.h"
+
+PROCEDURE DIVISION.
+    PERFORM INIT-PLUTO
+    PERFORM SET-PIXELS
+    PERFORM RENDER-PIXELS
+    STOP RUN.
+}
