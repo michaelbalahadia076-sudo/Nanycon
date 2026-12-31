@@ -1,0 +1,31 @@
+diff -- 16-bit C file. Can run on DOS.
+code: FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+#include <dos.h>   // For REGS structure and hardware port access
+#include <conio.h> // For getch() and other console functions
+#include <stdio.h>
+
+int main() {
+    REGS regs;     // Structure to hold port I/O data
+    unsigned char data;
+
+    printf("Press any key to start mouse test...\n");
+    getch();
+
+    // Mouse input port: 0x33
+    // Output port: 0x34
+    // Step 1: Send command to enable mouse input
+    regs.halt = 0;
+    regs.inp = 0x33;   // Input port address
+    regs.out = 0x34;   // Output port address
+    regs.data = 0x00;  // Command byte
+
+    // Write command to mouse driver
+    outp(regs.inp, regs.data);
+
+    // Step 2: Read mouse data
+    data = inp(regs.inp);
+
+    printf("Mouse data: %d\n", data);
+
+    return 0;
+}
