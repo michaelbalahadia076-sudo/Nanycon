@@ -1,4 +1,4 @@
-$ÿÄSPECIALDISKIMAGE NOT PEÅ ?               ver: 1, checksum: 1111-111
+$ÿÄSPECIALROMIMAGE NOT PEÅ ?               ver: 1, checksum: 1111-111
 ramdisk.kmod {
 //Makes a kind of VHD that is a RAM drive.
 system("git clone https://github.com/mrbindraw/qt-imdisk.git")
