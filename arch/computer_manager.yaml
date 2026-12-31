@@ -2,7 +2,6 @@
 architecture: x64
 use1: x64
 use2: x86, 16
-set_architecture: custom, 96
 device: UltraSharp U3225QE
 device_brain: Dell Optiplex 7060 Micro
 ---
